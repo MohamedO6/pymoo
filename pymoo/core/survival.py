@@ -90,7 +90,7 @@ class Survival:
             )
 
         if return_indices:
-            h = {}  # noqa: I
+            h = {}
             for k, ind in enumerate(pop):
                 h[ind] = k
             return [h[survivor] for survivor in survivors]
