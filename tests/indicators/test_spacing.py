@@ -1,4 +1,5 @@
 import numpy as np
+from numpy.testing import assert_allclose
 
 from pymoo.indicators.spacing import SpacingIndicator
 
@@ -22,4 +23,8 @@ def test_spacing_uneven_points():
     # Nearest-neighbour (cityblock) distances are 4, 2 and 2.
     d = np.array([4.0, 2.0, 2.0])
     expected = np.sqrt(np.sum((d - d.mean()) ** 2) / len(d))
-    assert SpacingIndicator().do(F) == expected
+    assert_allclose(SpacingIndicator().do(F), expected)
+
+
+def test_spacing_1d_input():
+    assert SpacingIndicator().do(np.array([0.0, 1.0])) == 0.0
