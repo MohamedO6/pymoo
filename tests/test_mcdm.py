@@ -26,3 +26,17 @@ def test_pseudo_weights_unchanged_for_varying_objectives():
     index, pseudo_weights = PseudoWeights(np.array([0.5, 0.5])).do(F, return_pseudo_weights=True)
     assert index == 1
     assert_allclose(pseudo_weights, [[1.0, 0.0], [0.5, 0.5], [0.0, 1.0]])
+
+
+def test_pseudo_weights_all_objectives_constant():
+    F = np.full((3, 2), 2.0)
+    index, pseudo_weights = PseudoWeights(np.array([0.5, 0.5])).do(F, return_pseudo_weights=True)
+    assert not np.isnan(pseudo_weights).any()
+    assert_allclose(pseudo_weights, 0.5)
+
+
+def test_pseudo_weights_explicit_ideal_equals_nadir():
+    F = np.array([[0.0, 1.0], [1.0, 0.0]])
+    ideal = nadir = np.array([0.0, 0.0])
+    _, pseudo_weights = PseudoWeights(np.array([0.5, 0.5])).do(F, ideal=ideal, nadir=nadir, return_pseudo_weights=True)
+    assert not np.isnan(pseudo_weights).any()
